@@ -1,0 +1,199 @@
+/* Login / connect screen — the entry point. One deliberate moment:
+   a live-looking signal line stitching four tool nodes into one,
+   echoing the product's actual job. */
+
+body.login-body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(900px 500px at 50% -10%, rgba(94,234,212,0.07), transparent 60%),
+    var(--bg-deep);
+  padding: 32px;
+}
+
+.login-shell {
+  width: 100%;
+  max-width: 920px;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--bg-surface);
+}
+
+/* ---- Left: signal panel ---- */
+.login-signal {
+  position: relative;
+  padding: 48px 40px;
+  background: var(--bg-surface-alt);
+  border-right: 1px solid var(--border-soft);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 560px;
+}
+
+.brand-mark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+.brand-mark .bracket { color: var(--accent); }
+
+.signal-graph { flex: 1; display: flex; align-items: center; justify-content: center; padding: 30px 0; }
+
+.signal-graph svg { width: 100%; height: auto; max-width: 320px; }
+
+.signal-node {
+  fill: var(--bg-raised);
+  stroke: var(--border);
+  stroke-width: 1.5;
+}
+.signal-node-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  fill: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.signal-line {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  fill: none;
+  opacity: 0.55;
+  stroke-dasharray: 4 4;
+  animation: dash 18s linear infinite;
+}
+@keyframes dash { to { stroke-dashoffset: -200; } }
+
+.signal-core {
+  fill: var(--bg-deep);
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.signal-pulse {
+  fill: var(--accent);
+  opacity: 0;
+  animation: pulse 2.4s ease-out infinite;
+}
+@keyframes pulse {
+  0% { opacity: 0; transform: scale(0.4); }
+  30% { opacity: 0.5; }
+  100% { opacity: 0; transform: scale(2.4); }
+}
+
+.signal-caption {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.7;
+  max-width: 320px;
+}
+.signal-caption strong { color: var(--text-secondary); font-weight: 500; }
+
+/* ---- Right: connect panel ---- */
+.login-connect {
+  padding: 48px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.login-heading h1 {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+.login-heading p {
+  color: var(--text-secondary);
+  font-size: 14px;
+  max-width: 36ch;
+}
+
+.provider-list { display: flex; flex-direction: column; gap: 10px; }
+
+.provider-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-alt);
+  transition: border-color .15s ease, background .15s ease;
+}
+.provider-row:hover { border-color: var(--text-muted); background: var(--bg-raised); }
+
+.provider-icon {
+  width: 34px; height: 34px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+.provider-icon--github { background: #1f2430; color: var(--tool-github); }
+.provider-icon--slack { background: #2a2310; color: var(--tool-slack); }
+.provider-icon--jira { background: #102035; color: var(--tool-jira); }
+.provider-icon--confluence { background: #0f2730; color: var(--tool-confluence); }
+
+.provider-meta { flex: 1; min-width: 0; }
+.provider-name { font-weight: 600; font-size: 14px; }
+.provider-desc { color: var(--text-muted); font-size: 12px; margin-top: 2px; }
+
+.login-footnote {
+  font-size: 12px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 4px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.dev-login-toggle {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  align-self: flex-start;
+  background: none; border: none;
+}
+.dev-login-toggle:hover { color: var(--accent); }
+
+.dev-login-form {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-md);
+}
+.dev-login-form.is-open { display: flex; }
+.dev-login-form input {
+  background: var(--bg-deep);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 13px;
+}
+.dev-login-form input:focus { border-color: var(--accent); }
+.dev-login-note { font-size: 11px; color: var(--text-muted); }
+
+@media (max-width: 760px) {
+  .login-shell { grid-template-columns: 1fr; }
+  .login-signal { min-height: 280px; border-right: none; border-bottom: 1px solid var(--border-soft); }
+}

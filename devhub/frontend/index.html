@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DevHub — Workspace</title>
+<link rel="stylesheet" href="css/tokens.css" />
+<link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body class="app-body">
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <span class="brand-mark">/d</span>
+    <span>DevHub</span>
+  </div>
+
+  <nav class="sidebar-nav" id="sidebarNav">
+    <button class="nav-item is-active" data-view="dashboard">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+      <span>Dashboard</span>
+    </button>
+    <button class="nav-item" data-view="assistant">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      <span>AI Assistant</span>
+      <span class="nav-badge">New</span>
+    </button>
+    <button class="nav-item" data-source="github">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.93.58.1.79-.25.79-.56 0-.27-.01-1.16-.02-2.11-3.2.7-3.87-1.36-3.87-1.36-.53-1.33-1.29-1.69-1.29-1.69-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a10.9 10.9 0 0 1 5.75 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.07.78 2.15 0 1.56-.01 2.81-.01 3.19 0 .31.21.67.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+      <span>GitHub</span>
+    </button>
+    <button class="nav-item" data-source="jira">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.5 7.5l7 9"/></svg>
+      <span>Jira</span>
+    </button>
+    <button class="nav-item" data-source="slack">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9h.01M15 9h.01M8 14c.6 1 1.8 2 4 2s3.4-1 4-2"/></svg>
+      <span>Slack</span>
+    </button>
+    <button class="nav-item" data-source="confluence">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17c4-7 8-7 12 0M20 7c-4 7-8 7-12 0"/></svg>
+      <span>Confluence</span>
+    </button>
+    <button class="nav-item" data-view="settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 0 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 0 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 0 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 0 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
+      <span>Settings</span>
+    </button>
+  </nav>
+
+  <div class="sidebar-spacer"></div>
+
+  <div class="sidebar-integrations">
+    <div class="eyebrow">Integrations</div>
+    <div id="sidebarIntegrations">
+      <div class="skeleton" style="height:28px;margin-bottom:6px;border-radius:8px;"></div>
+      <div class="skeleton" style="height:28px;margin-bottom:6px;border-radius:8px;"></div>
+      <div class="skeleton" style="height:28px;border-radius:8px;"></div>
+    </div>
+  </div>
+
+  <button class="sidebar-collapse" id="collapseBtn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12" style="vertical-align:-1px;margin-right:4px;"><path d="M15 18l-6-6 6-6"/></svg>
+    <span>Collapse</span>
+  </button>
+</aside>
+
+<div class="main">
+  <!-- Main content -->
+  <div class="content">
+
+    <div class="topbar">
+      <button id="menuToggle" class="icon-btn" title="Toggle sidebar" aria-label="Toggle sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input id="searchInput" type="text" placeholder="Search activity across GitHub, Jira, Slack, Confluence…" autocomplete="off" />
+        <span class="kbd-hint">Ctrl /</span>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="live-indicator"><span class="dot"></span> Live</div>
+
+        <button class="icon-btn" id="notifBtn" title="Recent activity">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="notif-badge" id="notifCount" style="display:none;">0</span>
+        </button>
+
+        <div class="user-menu">
+          <button class="user-trigger" id="userTrigger">
+            <span class="user-avatar-lg" id="userAvatar">--</span>
+            <span class="user-meta">
+              <span class="user-name" id="userName">Signed in</span><br/>
+              <span class="user-email" id="userEmail"></span>
+            </span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="user-dropdown" id="userDropdown">
+            <button id="logoutBtn">Sign out</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="greeting-row">
+      <div>
+        <h1 id="greetingText">Welcome 👋</h1>
+        <p>Here's what's happening with your workspace today.</p>
+      </div>
+      <div class="date-chip" id="dateChip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+        <span id="dateChipText">—</span>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <section class="stat-grid" id="statGrid" aria-label="Activity counts">
+      <div class="card skeleton" style="height:130px;"></div>
+      <div class="card skeleton" style="height:130px;"></div>
+      <div class="card skeleton" style="height:130px;"></div>
+      <div class="card skeleton" style="height:130px;"></div>
+    </section>
+
+    <!-- Activity + chart/repos -->
+    <section class="body-grid">
+      <div class="card activity-card" id="activitySection">
+        <div class="section-head">
+          <h2>Unified activity feed</h2>
+          <div class="filter-pills" id="filterPills">
+            <button class="filter-pill is-active" data-source="">All</button>
+            <button class="filter-pill" data-source="github">GitHub</button>
+            <button class="filter-pill" data-source="slack">Slack</button>
+            <button class="filter-pill" data-source="jira">Jira</button>
+            <button class="filter-pill" data-source="confluence">Confluence</button>
+          </div>
+        </div>
+        <div class="timeline" id="timeline">
+          <div class="skeleton" style="height:60px;margin-bottom:18px;"></div>
+          <div class="skeleton" style="height:60px;margin-bottom:18px;"></div>
+          <div class="skeleton" style="height:60px;margin-bottom:18px;"></div>
+        </div>
+      </div>
+
+      <div class="right-stack">
+        <div class="card chart-card">
+          <div class="section-head" style="margin-bottom:6px;">
+            <h2>Project overview</h2>
+            <span class="eyebrow" id="chartRangeLabel">Last 7 days</span>
+          </div>
+          <div id="chartContainer">
+            <div class="skeleton" style="height:180px;"></div>
+          </div>
+          <div class="chart-legend" id="chartLegend"></div>
+        </div>
+
+        <div class="card repos-card">
+          <div class="section-head" style="margin-bottom:10px;">
+            <h2>Top repositories</h2>
+            <button class="btn btn--sm btn--ghost" id="syncReposBtn">Sync</button>
+          </div>
+          <div id="reposList">
+            <div class="skeleton" style="height:20px;margin-bottom:12px;"></div>
+            <div class="skeleton" style="height:20px;margin-bottom:12px;"></div>
+            <div class="skeleton" style="height:20px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tool connections -->
+    <section id="settingsSection">
+      <div class="section-head">
+        <h2>Connected tools</h2>
+      </div>
+      <div class="tools-grid" id="toolsGrid">
+        <div class="card skeleton" style="height:150px;"></div>
+        <div class="card skeleton" style="height:150px;"></div>
+        <div class="card skeleton" style="height:150px;"></div>
+        <div class="card skeleton" style="height:150px;"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Right column: AI assistant + recent Confluence activity -->
+  <aside class="chat-col" id="chat">
+    <div class="chat-dock">
+      <div class="chat-head">
+        <div class="chat-head-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </div>
+        <div>
+          <h3>DevHub assistant</h3>
+          <p>Ask about pushes, tickets, pages, messages</p>
+        </div>
+      </div>
+
+      <div class="chat-messages" id="chatMessages">
+        <div class="chat-msg">
+          <span class="who">Assistant</span>
+          <div class="chat-bubble">Ask me things like <em>"who pushed code today"</em> or <em>"what tickets are open"</em> — I'll pull straight from your connected tools.</div>
+        </div>
+      </div>
+
+      <div class="chat-sources" id="chatSources"></div>
+
+      <div class="chat-suggestions" id="chatSuggestions">
+        <button class="chat-suggestion" data-q="Who pushed code in the last 24 hours?">Who pushed code in the last 24 hours?</button>
+        <button class="chat-suggestion" data-q="What Jira tickets are open right now?">What Jira tickets are open right now?</button>
+        <button class="chat-suggestion" data-q="Summarise today's Slack activity">Summarise today's Slack activity</button>
+      </div>
+
+      <form class="chat-input-row" id="chatForm">
+        <textarea id="chatInput" rows="1" placeholder="Ask the assistant…" required></textarea>
+        <button class="chat-send" type="submit" aria-label="Send">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        </button>
+      </form>
+    </div>
+
+    <div class="docs-card">
+      <div class="section-head">
+        <h2>Recent Confluence activity</h2>
+      </div>
+      <div id="docsList">
+        <div class="skeleton" style="height:18px;margin-bottom:10px;"></div>
+        <div class="skeleton" style="height:18px;"></div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/chat.js"></script>
+</body>
+</html>

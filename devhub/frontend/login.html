@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevHub Login</title>
+
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/login.css">
+
+<style>
+.auth-box{
+    margin-top:30px;
+}
+
+.auth-box input{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    font-size:15px;
+    box-sizing:border-box;
+}
+
+.auth-box h2{
+    margin-bottom:20px;
+}
+
+.auth-box p{
+    margin-top:15px;
+    text-align:center;
+}
+
+.auth-box a{
+    text-decoration:none;
+    font-weight:bold;
+}
+</style>
+
+</head>
+<body class="login-body">
+
+<div class="login-shell">
+
+    <!-- LEFT PANEL -->
+
+    <div class="login-signal">
+
+        <div class="brand-mark">
+            <span class="bracket">/</span>devhub
+        </div>
+
+        <div class="signal-graph">
+
+            <svg viewBox="0 0 320 320">
+
+                <path class="signal-line" d="M160 160 L60 60"/>
+                <path class="signal-line" d="M160 160 L260 60"/>
+                <path class="signal-line" d="M160 160 L60 260"/>
+                <path class="signal-line" d="M160 160 L260 260"/>
+
+                <circle class="signal-pulse" cx="160" cy="160" r="20"/>
+                <circle class="signal-core" cx="160" cy="160" r="14"/>
+
+                <rect class="signal-node" x="36" y="36" width="48" height="48" rx="10"/>
+                <text class="signal-node-label" x="60" y="103" text-anchor="middle">GitHub</text>
+
+                <rect class="signal-node" x="236" y="36" width="48" height="48" rx="10"/>
+                <text class="signal-node-label" x="260" y="103" text-anchor="middle">Slack</text>
+
+                <rect class="signal-node" x="36" y="236" width="48" height="48" rx="10"/>
+                <text class="signal-node-label" x="60" y="232" text-anchor="middle">Jira</text>
+
+                <rect class="signal-node" x="236" y="236" width="48" height="48" rx="10"/>
+                <text class="signal-node-label" x="260" y="232" text-anchor="middle">Confluence</text>
+
+            </svg>
+
+        </div>
+
+        <p class="signal-caption">
+            <strong>One workspace, four tools.</strong><br>
+            Connect GitHub, Slack, Jira and Confluence in one place.
+        </p>
+
+    </div>
+
+    <!-- RIGHT PANEL -->
+
+    <div class="login-connect">
+
+        <div class="login-heading">
+            <h1>Welcome to DevHub</h1>
+            <p>Login or Register to continue.</p>
+        </div>
+
+        <div class="auth-box">
+
+            <h2 id="formTitle">Login</h2>
+
+            <form id="authForm">
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Full Name"
+                    style="display:none"
+                >
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Email"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Password"
+                    required
+                >
+
+                <button
+                    class="btn btn--accent btn--block"
+                    id="submitBtn"
+                    type="submit">
+
+                    Login
+
+                </button>
+
+            </form>
+
+            <p id="switchText">
+                New user?
+                <a href="#" id="switchMode">
+                    Register
+                </a>
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/login.js"></script>
+
+</body>
+</html>
